@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الخوارزميات الجينية والتحسين التطوري | AI Genetic Optimization Lab — المبرمج مرتضى</title>
+<meta name="description" content="Real genetic algorithm lab: knapsack, TSP, benchmark functions and N-Queens with live dashboard, seeded runs and seed comparison. By Programmer Mortada.">
+<style>
+:root{--bg:#070b18;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.13);--text:#eef2ff;--muted:#a7b0cc;--acc:#7c5cff;--acc2:#00d4ff;--acc3:#ff4d6d;--ok:#2ee6a8;--warn:#ffc24d;--radius:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0;animation:drift 16s ease-in-out infinite alternate}
+.orb.a{width:480px;height:480px;background:#3b1d8f;top:-160px;inset-inline-start:-120px}
+.orb.b{width:420px;height:420px;background:#005f73;bottom:-180px;inset-inline-end:-100px;animation-delay:-6s}
+.orb.c{width:260px;height:260px;background:#7a1030;top:42%;inset-inline-start:55%;animation-delay:-11s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 16px 110px}
+header.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:26px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,rgba(124,92,255,.20),rgba(0,212,255,.08) 55%,rgba(255,77,109,.12));backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.brand{display:flex;gap:16px;align-items:center;min-width:260px}
+.dna{width:64px;height:64px;flex:0 0 auto}
+.dna .strand{stroke-dasharray:6 5;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.dna .rung{animation:pulseR 1.8s ease-in-out infinite}
+@keyframes pulseR{0%,100%{opacity:.35}50%{opacity:1}}
+h1{margin:0;font-size:clamp(24px,4vw,38px);line-height:1.25;background:linear-gradient(90deg,#fff,#b9a7ff 45%,#7de9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:6px;max-width:720px;line-height:1.7}
+.credit{font-weight:700;color:#ffd7de}
+.langbtn,.btn{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;transition:transform .18s,background .18s,box-shadow .18s}
+.langbtn:hover,.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.btn.primary{background:linear-gradient(90deg,#5b3df0,#006fd6);border:none;box-shadow:0 10px 26px rgba(80,90,255,.45)}
+.btn.danger{background:linear-gradient(90deg,#d61c4e,#d64a12);border:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+section.card{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.35);animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{margin:0 0 6px;font-size:22px;display:flex;align-items:center;gap:10px}
+h2 .ic{width:30px;height:30px;flex:0 0 auto}
+.spin-slow{animation:spin 9s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beat{animation:beat 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}}
+.hint{color:var(--muted);line-height:1.7;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}
+.kpi{padding:16px 12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));text-align:center;transition:transform .2s}
+.kpi:hover{transform:translateY(-4px) scale(1.02)}
+.kpi .v{font-size:clamp(20px,3vw,28px);font-weight:800;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.kpi.hot .v{color:var(--ok)} .kpi.cool .v{color:var(--acc2)} .kpi.warm .v{color:var(--warn)} .kpi.rose .v{color:#ff8fa5}
+.progress{height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.progress>div{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--ok));background-size:200% 100%;animation:slide 1.6s linear infinite;transition:width .25s}
+@keyframes slide{to{background-position:-200% 0}}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:16px;padding:12px 16px;font-weight:800;font-size:15px;display:flex;gap:9px;align-items:center;transition:all .2s}
+.tab svg{width:24px;height:24px}
+.tab:hover{transform:translateY(-2px)}
+.tab.active{background:linear-gradient(135deg,rgba(124,92,255,.55),rgba(0,212,255,.35));border-color:rgba(255,255,255,.4);box-shadow:0 10px 24px rgba(90,80,255,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;margin:12px 0 6px}
+textarea,input,select{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
+textarea{min-height:150px;resize:vertical;line-height:1.6;font-family:Consolas,monospace}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--acc2);outline-offset:1px}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.params label{font-weight:700;font-size:14px;color:var(--muted)}
+.params input,.params select{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+canvas.viz,canvas.chart{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.30)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;font-variant-numeric:tabular-nums}
+th{color:var(--muted)}
+tr.sel td{background:rgba(46,230,168,.10)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.ok{background:rgba(46,230,168,.18);color:var(--ok)} .pill.no{background:rgba(255,255,255,.10);color:var(--muted)} .pill.warn{background:rgba(255,194,77,.18);color:var(--warn)}
+.log{max-height:190px;overflow:auto;background:rgba(0,0,0,.30);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.9}
+.log .t{color:var(--acc2);font-variant-numeric:tabular-nums}
+.err{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(255,77,109,.16);border:1px solid rgba(255,77,109,.5);line-height:1.7}
+.err.show{display:block}
+.note{padding:12px 14px;border-radius:12px;background:rgba(0,212,255,.10);border:1px solid rgba(0,212,255,.35);line-height:1.8;color:#d8f4ff}
+ol.steps{line-height:2;color:var(--muted);padding-inline-start:22px}
+footer{margin-top:22px;text-align:center;color:var(--muted);line-height:2;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+footer a{color:var(--acc2);text-decoration:none;font-weight:700}
+footer a:hover{text-decoration:underline}
+/* Sabouna assistant */
+#sabBtn{position:fixed;bottom:22px;inset-inline-end:22px;width:68px;height:68px;border-radius:50%;border:none;cursor:pointer;z-index:60;background:radial-gradient(circle at 32% 28%,#ff8fa5,#ff2445 55%,#b3001f);box-shadow:0 14px 34px rgba(255,36,69,.5),inset 0 -8px 16px rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite;transition:transform .2s}
+#sabBtn:hover{transform:scale(1.08)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+#sabBtn .eye{position:absolute;top:24px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{inset-inline-start:15px}#sabBtn .eye.r{inset-inline-end:15px}
+#sabBtn .pupil{position:absolute;width:7px;height:7px;border-radius:50%;background:#16121f;top:6px;left:4px;transition:transform .08s}
+#sabPanel{position:fixed;bottom:102px;inset-inline-end:22px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 130px));visibility:hidden;z-index:61;display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--line);background:rgba(14,18,36,.96);backdrop-filter:blur(16px);box-shadow:0 28px 64px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(18px) scale(.97);transition:all .28s cubic-bezier(.2,.9,.3,1.2)}
+#sabPanel.open{opacity:1;pointer-events:auto;transform:none;visibility:visible}
+#sabPanel header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:800}
+#sabMsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:120px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.75;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(255,255,255,.09);align-self:flex-start;border-end-start-radius:4px}
+.msg.me{background:linear-gradient(135deg,var(--acc),#0090ff);align-self:flex-end;border-end-end-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px}
+.quick button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 14px;font-size:13px;min-height:40px;transition:all .15s}
+.quick button:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+#sabForm{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#sabForm input{flex:1}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--acc2);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media(max-width:560px){
+ .wrap{padding:12px 10px 110px}
+ header.hero{padding:18px 14px}
+ .brand{min-width:0}
+ section.card{padding:16px 12px}
+ .kpis{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+ .params{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}
+ #sabMsgs{min-height:0}
+ #bestDetail,.log{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="wrap">
+<header class="hero">
+  <div class="brand">
+    <svg class="dna" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path class="strand" d="M22 4 C44 16 20 28 42 40 C50 44 48 54 42 60" stroke="#00d4ff" stroke-width="3.5" stroke-linecap="round"/>
+      <path class="strand" d="M42 4 C20 16 44 28 22 40 C14 44 16 54 22 60" stroke="#ff4d6d" stroke-width="3.5" stroke-linecap="round"/>
+      <g stroke="#b9a7ff" stroke-width="2.5" stroke-linecap="round">
+        <line class="rung" x1="25" y1="12" x2="39" y2="12"/><line class="rung" x1="27" y1="24" x2="37" y2="24" style="animation-delay:.3s"/>
+        <line class="rung" x1="27" y1="36" x2="37" y2="36" style="animation-delay:.6s"/><line class="rung" x1="25" y1="48" x2="39" y2="48" style="animation-delay:.9s"/>
+      </g>
+    </svg>
+    <div>
+      <h1 data-i18n="title"></h1>
+      <div class="sub"><span data-i18n="subtitle"></span><br><span class="credit" data-i18n="credit"></span></div>
+    </div>
+  </div>
+  <button class="langbtn" id="langBtn" type="button">English</button>
+</header>
+
+<section class="card" aria-label="dashboard">
+  <h2><svg class="ic spin-slow" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" fill="#00d4ff"/><g stroke="#7c5cff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></g></svg><span data-i18n="dashTitle"></span></h2>
+  <p class="hint" data-i18n="dashHint"></p>
+  <div class="kpis">
+    <div class="kpi cool"><div class="v" id="kGen">0</div><div class="l" data-i18n="kGen"></div></div>
+    <div class="kpi hot"><div class="v" id="kBest">—</div><div class="l" id="kBestL"></div></div>
+    <div class="kpi"><div class="v" id="kAvg">—</div><div class="l" data-i18n="kAvg"></div></div>
+    <div class="kpi warm"><div class="v" id="kDiv">—</div><div class="l" data-i18n="kDiv"></div></div>
+    <div class="kpi rose"><div class="v" id="kImprove">—</div><div class="l" data-i18n="kImprove"></div></div>
+    <div class="kpi"><div class="v" id="kStag">0</div><div class="l" data-i18n="kStag"></div></div>
+    <div class="kpi cool"><div class="v" id="kEval">0</div><div class="l" data-i18n="kEval"></div></div>
+    <div class="kpi"><div class="v" id="kTime">0ms</div><div class="l" data-i18n="kTime"></div></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progWrap"><div id="progBar"></div></div>
+  <div class="row"><span class="pill warn" id="statusPill"></span><span id="statusText" style="color:var(--muted)"></span></div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic beat" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="#2ee6a8" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="probTitle"></span></h2>
+  <p class="hint" data-i18n="probHint"></p>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-prob="knapsack" type="button" aria-selected="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 0 1 12 0v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8Z" stroke="#ffc24d" stroke-width="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6v4H9z" stroke="#ffc24d" stroke-width="2"/></svg><span data-i18n="pKnapsack"></span></button>
+    <button class="tab" data-prob="tsp" type="button" aria-selected="false"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="19" r="2.4" fill="#00d4ff"/><circle cx="19" cy="5" r="2.4" fill="#ff4d6d"/><circle cx="19" cy="19" r="2.4" fill="#2ee6a8"/><path d="M7 17 17 7M7.4 19H16.6M19 7.4v9.2" stroke="#b9a7ff" stroke-width="2" stroke-dasharray="3 3"/></svg><span data-i18n="pTsp"></span></button>
+    <button class="tab" data-prob="function" type="button" aria-selected="false"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20C7 20 7 5 12 5s5 15 9 15" stroke="#7c5cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="5" r="2.2" fill="#ffc24d"/></svg><span data-i18n="pFunction"></span></button>
+    <button class="tab" data-prob="queens" type="button" aria-selected="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 3 7l5 4 4-6 4 6 5-4-1 11H4Z" stroke="#ffc24d" stroke-width="2" stroke-linejoin="round"/><path d="M4 21h16" stroke="#ffc24d" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="pQueens"></span></button>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div id="pane-knapsack">
+        <label class="f" for="itemsInput" data-i18n="itemsLabel"></label>
+        <textarea id="itemsInput" spellcheck="false"></textarea>
+        <label class="f" for="capacityInput" data-i18n="capacityLabel"></label>
+        <input id="capacityInput" type="number" min="1" step="any" value="50">
+      </div>
+      <div id="pane-tsp" hidden>
+        <label class="f" for="citiesInput" data-i18n="citiesLabel"></label>
+        <textarea id="citiesInput" spellcheck="false"></textarea>
+        <p class="hint" data-i18n="tspHint"></p>
+      </div>
+      <div id="pane-function" hidden>
+        <label class="f" for="funcSelect" data-i18n="funcLabel"></label>
+        <select id="funcSelect">
+          <option value="rastrigin">Rastrigin</option>
+          <option value="ackley">Ackley</option>
+          <option value="rosenbrock">Rosenbrock</option>
+          <option value="sphere">Sphere</option>
+        </select>
+        <p class="hint" id="funcInfo" style="margin-top:10px"></p>
+      </div>
+      <div id="pane-queens" hidden>
+        <label class="f" for="queensN" data-i18n="queensLabel"></label>
+        <input id="queensN" type="number" min="4" max="16" step="1" value="8">
+        <p class="hint" data-i18n="queensHint"></p>
+      </div>
+      <div class="note" data-i18n="sampleNote" style="margin-top:14px"></div>
+    </div>
+    <div>
+      <div class="params">
+        <label><span data-i18n="popLabel"></span><input id="popInput" type="number" min="10" max="500" step="10" value="120"></label>
+        <label><span data-i18n="genLabel"></span><input id="genInput" type="number" min="10" max="2000" step="10" value="200"></label>
+        <label><span data-i18n="mutLabel"></span><input id="mutInput" type="number" min="0" max="0.9" step="0.01" value="0.08"></label>
+        <label><span data-i18n="crossLabel"></span><input id="crossInput" type="number" min="0" max="1" step="0.05" value="0.85"></label>
+        <label><span data-i18n="eliteLabel"></span><input id="eliteInput" type="number" min="0" max="50" step="1" value="4"></label>
+        <label><span data-i18n="tourLabel"></span><input id="tourInput" type="number" min="2" max="12" step="1" value="3"></label>
+        <label><span data-i18n="seedLabel"></span><input id="seedInput" type="number" step="1" value="42"></label>
+        <label><span data-i18n="speedLabel"></span>
+          <select id="speedSelect"><option value="1">1</option><option value="2" selected>2</option><option value="5">5</option><option value="10">10</option><option value="25">25</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="runBtn" type="button"></button>
+        <button class="btn" id="pauseBtn" type="button" disabled></button>
+        <button class="btn" id="stepBtn" type="button"></button>
+        <button class="btn" id="step10Btn" type="button"></button>
+        <button class="btn danger" id="resetBtn" type="button"></button>
+      </div>
+      <div class="err" id="errBox" role="alert"></div>
+      <p class="hint" data-i18n="seedHint" style="margin-top:12px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00d4ff" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="#ff4d6d" class="beat"/></svg><span data-i18n="vizTitle"></span></h2>
+  <div class="grid">
+    <div>
+      <canvas class="viz" id="vizCanvas" width="640" height="440" role="img" aria-label="Best solution visualization"></canvas>
+      <div class="legend" id="vizLegend"></div>
+    </div>
+    <div>
+      <canvas class="chart" id="chartCanvas" width="640" height="440" role="img" aria-label="Evolution chart"></canvas>
+      <div class="legend">
+        <span><i style="background:#2ee6a8"></i><span data-i18n="legBest"></span></span>
+        <span><i style="background:#7c5cff"></i><span data-i18n="legAvg"></span></span>
+        <span><i style="background:#ffc24d"></i><span data-i18n="legDiv"></span></span>
+      </div>
+    </div>
+  </div>
+  <h3 id="bestTitle" style="margin:20px 0 4px"></h3>
+  <div id="bestDetail" style="color:var(--muted);line-height:1.9"></div>
+  <div id="bestTableWrap" style="overflow-x:auto"></div>
+  <div class="row">
+    <button class="btn" id="copyBtn" type="button"></button>
+    <button class="btn" id="exportJsonBtn" type="button"></button>
+    <button class="btn" id="exportCsvBtn" type="button"></button>
+  </div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M5 20V9M12 20V4M19 20v-7" stroke="#ffc24d" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="compareTitle"></span></h2>
+  <p class="hint" data-i18n="compareHint"></p>
+  <div class="row" style="margin-top:0">
+    <button class="btn primary" id="compareBtn" type="button"></button>
+    <span id="compareSummary" style="color:var(--muted)"></span>
+  </div>
+  <div id="compareWrap" style="overflow-x:auto"></div>
+</section>
+
+<section class="card">
+  <div class="grid">
+    <div>
+      <h2><span data-i18n="logTitle"></span></h2>
+      <div class="log" id="eventLog" aria-live="polite"></div>
+    </div>
+    <div>
+      <h2><span data-i18n="howTitle"></span></h2>
+      <ol class="steps" id="howSteps"></ol>
+      <div class="note" data-i18n="honestNote"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><strong data-i18n="credit"></strong></div>
+  <div>
+    <span data-i18n="contactLabel"></span>
+    <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+    <a href="tel:+17633422732">+17633422732</a> ·
+    <a href="tel:+447576061496">+447576061496</a>
+  </div>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel">
+  <span class="eye l"><span class="pupil"></span></span>
+  <span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI">
+  <header><span>🔴 <span data-i18n="sabTitle"></span></span><button class="langbtn" id="sabClose" type="button" style="padding:10px 16px;min-height:44px" aria-label="Close">✕</button></header>
+  <div id="sabMsgs"></div>
+  <div class="quick" id="sabQuick"></div>
+  <form id="sabForm">
+    <input id="sabInput" type="text" autocomplete="off">
+    <button class="btn primary" type="submit" id="sabSend"></button>
+  </form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>{if(n===null||n===undefined||!isFinite(n))return "—";const loc=(typeof lang!=="undefined"&&lang==="en")?"en-US":"ar-EG-u-nu-latn";return Number(n).toLocaleString(loc,{maximumFractionDigits:d,minimumFractionDigits:0});};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const I18N={
+ar:{title:"مختبر الخوارزميات الجينية والتحسين التطوري",subtitle:"خوارزمية جينية حقيقية تعمل في متصفحك على بياناتك: حقيبة ظهر، بائع متجول، دوال رياضية، وملكات الشطرنج — ببذرة قابلة للتكرار ولوحة تحكم حية.",credit:"المبرمج مرتضى / Programmer Mortada",
+dashTitle:"لوحة التحكم الحية",dashHint:"كل المؤشرات محسوبة فعلياً من الجيل الحالي: أفضل هدف، متوسط اللياقة، تنوّع المجتمع، التحسّن منذ الجيل الأول، الركود، وعدد التقييمات الحقيقية.",
+kGen:"الجيل الحالي",kAvg:"متوسط لياقة المجتمع",kDiv:"تنوّع المجتمع (0–1)",kImprove:"التحسّن عن المجتمع الابتدائي",kStag:"أجيال بلا تحسّن (ركود)",kEval:"تقييمات لياقة حقيقية",kTime:"زمن الحساب",
+probTitle:"اختر المسألة وبياناتك",probHint:"عدّل البيانات بنفسك ثم شغّل التطور. كل مسألة تُحل بخوارزمية جينية حقيقية: اختيار بطولة، تزاوج، طفرة، ونخبة — لا نتائج جاهزة.",
+pKnapsack:"حقيبة الظهر",pTsp:"البائع المتجول TSP",pFunction:"دوال رياضية",pQueens:"N ملكة",
+itemsLabel:"العناصر — سطر لكل عنصر: الاسم, الوزن, القيمة",capacityLabel:"سعة الحقيبة (نفس وحدة الوزن)",
+citiesLabel:"النقاط — سطر لكل نقطة: الاسم, x, y",tspHint:"المسافة إقليدية بين إحداثياتك، والجولة مغلقة (عودة لنقطة البداية). وحداتك أنت: كم، متر، أو أي شبكة.",
+funcLabel:"الدالة الرياضية (الهدف: التصغير نحو الصفر)",queensLabel:"عدد الملكات N (4–16)",queensHint:"الهدف: صفر تعارضات قطرية. التمثيل تبديلة، فلا تعارض صفوف أو أعمدة أصلاً.",
+sampleNote:"البيانات الظاهرة عند الفتح عيّنة بداية قابلة للتعديل بالكامل — امسحها وضع بياناتك الحقيقية. حساب الخوارزمية محلي على جهازك؛ أسئلة صابونة عن المشروع وبياناتك تُجاب محلياً، والأسئلة العامة فقط تُرسل إلى خادم صابونة.",
+popLabel:"حجم المجتمع",genLabel:"عدد الأجيال",mutLabel:"معدل الطفرة",crossLabel:"معدل التزاوج",eliteLabel:"عدد النخبة",tourLabel:"حجم البطولة",seedLabel:"البذرة (Seed)",speedLabel:"أجيال لكل إطار",
+seedHint:"نفس البيانات + نفس الإعدادات + نفس البذرة = نفس النتيجة تماماً. غيّر البذرة لترى حساسية الحل للعشوائية، وقارن خمس بذور بالأسفل. معنى الطفرة: لكل جين في الحقيبة والدوال، ولكل فرد (حركة تبديل/عكس واحدة) في TSP والملكات. البذرة عدد صحيح 0–4294967295، والعناصر/النقاط حتى 200.",
+run:"▶ تشغيل جديد",pause:"⏸ إيقاف مؤقت",resume:"▶ استئناف",step:"جيل واحد",step10:"+10 أجيال",reset:"تصفير",
+vizTitle:"أفضل حل حتى الآن + منحنى التطور",legBest:"أفضل لياقة",legAvg:"متوسط اللياقة",legDiv:"التنوّع (مقياس 0–1)",
+bestTitle:"تفاصيل أفضل حل",copy:"نسخ الحل",exportJson:"تصدير JSON",exportCsv:"تصدير سجل الأجيال CSV",
+compareTitle:"مقارنة خمس بذور",compareHint:"تشغيل كامل بخمس بذور متتالية بنفس بياناتك وإعداداتك (بسقف 200 جيل ومجتمع 200 حتى لا يتجمد المتصفح — يُعلن السقف إن طُبّق). هكذا تعرف هل نتيجتك مستقرة أم صدفة بذرة.",
+compareRun:"شغّل مقارنة البذور",
+logTitle:"سجل الأحداث",howTitle:"طريقة الاستخدام",
+howSteps:["اختر المسألة وضع بياناتك الحقيقية (عناصر وأوزان، نقاط، دالة، أو عدد ملكات).","اضبط حجم المجتمع والأجيال والطفرة والتزاوج والبذرة.","اضغط «تشغيل جديد» وراقب لوحة التحكم والرسم الحي جيلاً بعد جيل.","أوقف مؤقتاً أو تقدّم جيلاً واحداً لتفحص التطور، ثم استأنف.","جرّب بذوراً وإعدادات مختلفة، وقارن خمس بذور لقياس الاستقرار.","انسخ أفضل حل أو صدّره JSON، وصدّر سجل الأجيال CSV لتحليله."],
+honestNote:"بصدق: الخوارزمية الجينية بحث تقريبي — تجد حلولاً ممتازة غالباً لكنها لا تضمن الأمثل الرياضي المطلق، خصوصاً بأجيال قليلة. لذلك توجد مقارنة البذور ومؤشر الركود والتنوّع: أدوات حقيقية للحكم على جودة نتيجتك بنفسك.",
+contactLabel:"للتواصل:",sabTitle:"صابونة AI",sabSend:"إرسال",sabPh:"اسأل صابونة عن المشروع أو نتيجتك…",
+statusIdle:"جاهز — لم يبدأ أي تشغيل",statusRunning:"التطور يعمل…",statusPaused:"متوقف مؤقتاً",statusDone:"اكتمل التشغيل",
+bestValue:"أفضل قيمة ممكنة (ضمن السعة)",bestDist:"أقصر جولة حتى الآن",bestFunc:"أصغر قيمة دالة f(x,y)",bestConf:"أقل تعارضات ملكات",
+noRun:"لم يُشغَّل شيء بعد. اضغط «تشغيل جديد» لترى التطور حياً.",
+errItems:"أدخل 2–200 عنصر بصيغة: الاسم, الوزن, القيمة (ثلاثة حقول فقط بأرقام صحيحة الصيغة) — وزن أكبر من صفر وقيمة صفر أو أكثر، وسعة أكبر من صفر.",
+errCities:"أدخل 3–200 نقطة بصيغة: الاسم, x, y (ثلاثة حقول فقط بأرقام صحيحة الصيغة).",
+errQueens:"عدد الملكات بين 4 و16.",
+errParams:"راجع الإعدادات: مجتمع 10–500، أجيال 10–2000، طفرة 0–0.9، تزاوج 0–1، نخبة 0–50 وأقل من المجتمع، بطولة 2–12، بذرة صحيحة 0–4294967295.",
+logStart:"بدأ تشغيل جديد",logDone:"اكتمل التشغيل عند الجيل",logNewBest:"أفضل جديد عند الجيل",logReset:"تم التصفير",logCompare:"اكتملت مقارنة البذور",logExport:"تم التصدير",logCopy:"نُسخ الحل إلى الحافظة",logPause:"إيقاف مؤقت عند الجيل",logResume:"استئناف من الجيل",
+thItem:"العنصر",thWeight:"الوزن",thValue:"القيمة",thIn:"داخل الحقيبة؟",yes:"نعم ✓",no:"لا",
+thStop:"المحطة",thPoint:"النقطة",thLeg:"مسافة الرجل",thSeed:"البذرة",thBest:"أفضل هدف",thGenBest:"جيل الوصول للأفضل",thEvals:"تقييمات",
+totalWeight:"الوزن الكلي",totalValue:"القيمة الكلية",capacity:"السعة",tourLen:"طول الجولة الكلي",route:"المسار",
+funcAt:"عند النقطة",conflicts:"تعارضات قطرية",solution:"الحل",mean:"المتوسط",std:"الانحراف المعياري",bestOf5:"أفضل الخمسة",capped:"طُبّق سقف المقارنة (أجيال/مجتمع)",
+vizKnapsack:"أشرطة العناصر: الأخضر داخل الحقيبة، الرمادي خارجها — مرتبة بنسبة القيمة إلى الوزن.",
+vizTsp:"الجولة الحالية الأفضل بين نقاطك، والبداية مميزة.",
+vizFunction:"خريطة حرارة الدالة الحقيقية (الأفتح = أصغر) ونقاط المجتمع الحالي والنجمة أفضل فرد.",
+vizQueens:"رقعة الملكات الحالية الأفضل؛ التعارضات القطرية تُحسب فعلياً.",
+funcInfo:{rastrigin:"Rastrigin: قمم محلية كثيرة تخدع البحث — الأمثل العالمي f=0 عند (0,0). مجال البحث [-5.12, 5.12].",ackley:"Ackley: سطح شبه مسطح بحفرة عميقة بالمنتصف — الأمثل f=0 عند (0,0). المجال [-5, 5].",rosenbrock:"Rosenbrock: وادٍ ضيق منحني على شكل موزة — الأمثل f=0 عند (1,1). المجال [-2, 2].",sphere:"Sphere: أبسط دالة محدبة — الأمثل f=0 عند (0,0). المجال [-5.12, 5.12]."},
+noFeasible:"لا حل ضمن السعة بعد — التطور يعمل لكن لم يظهر فرد ممكن حتى الآن. جرّب سعة أكبر أو أجيالاً أكثر.",emptyBag:"حقيبة فارغة (لا عناصر)",returnLeg:"عودة للبداية",total:"المجموع",vizShown:"المعروض في الرسم",compareNone:"لا حل ممكن في أي بذرة — راجع السعة والبيانات.",comparePartial:"بذور بلا حل ممكن لا تدخل المتوسط؛ عدد القيم المحسوبة",copyFail:"فشل النسخ التلقائي — انسخ يدوياً:",sabHello:"أهلاً! أنا صابونة AI 🔴 أشرح لك هذا المختبر وأجيب عن نتيجتك الحالية من بياناتك الفعلية. جرّب الأسئلة السريعة أو اكتب سؤالك.",
+quick:["ما هذا المشروع؟","كيف أستخدمه؟","ما أفضل نتيجة حتى الآن؟","ماذا يعني التنوّع؟","كيف أختار الطفرة؟"],
+thinking:"صابونة تفكر",unavailable:"عذراً، خدمة الإجابات العامة غير متاحة حالياً. أسئلة المشروع وبياناتك أجيب عنها محلياً دائماً — جرّب سؤالاً عن المشروع أو نتيجتك."},
+en:{title:"AI Genetic Optimization Lab",subtitle:"A real genetic algorithm running in your browser on your data: knapsack, travelling salesman, benchmark functions and N-Queens — seeded, reproducible, with a live dashboard.",credit:"Programmer Mortada / المبرمج مرتضى",
+dashTitle:"Live dashboard",dashHint:"Every indicator is computed from the actual current generation: best objective, mean fitness, population diversity, improvement since generation one, stagnation, and real evaluation count.",
+kGen:"Current generation",kAvg:"Mean population fitness",kDiv:"Population diversity (0–1)",kImprove:"Improvement vs initial population",kStag:"Generations without improvement",kEval:"Real fitness evaluations",kTime:"Compute time",
+probTitle:"Pick a problem and your data",probHint:"Edit the data yourself, then run evolution. Each problem uses a real genetic algorithm: tournament selection, crossover, mutation and elitism — no canned results.",
+pKnapsack:"Knapsack",pTsp:"Travelling Salesman",pFunction:"Benchmark functions",pQueens:"N-Queens",
+itemsLabel:"Items — one per line: name, weight, value",capacityLabel:"Knapsack capacity (same unit as weight)",
+citiesLabel:"Points — one per line: name, x, y",tspHint:"Euclidean distance between your coordinates; the tour is closed (returns to start). Your units: km, metres, any grid.",
+funcLabel:"Benchmark function (goal: minimise toward zero)",queensLabel:"Number of queens N (4–16)",queensHint:"Goal: zero diagonal conflicts. The permutation encoding already prevents row/column conflicts.",
+sampleNote:"The data shown on load is a fully editable starter sample — replace it with your real data. The algorithm runs locally on your device; Sabouna project/data questions are answered locally, and only general questions are sent to the Sabouna server.",
+popLabel:"Population size",genLabel:"Generations",mutLabel:"Mutation rate",crossLabel:"Crossover rate",eliteLabel:"Elites kept",tourLabel:"Tournament size",seedLabel:"Seed",speedLabel:"Generations per frame",
+seedHint:"Same data + same settings + same seed = exactly the same result. Change the seed to see randomness sensitivity, and compare five seeds below. Mutation means: per gene for knapsack/functions, per individual (one swap/inversion) for TSP/queens. Seed is an integer 0–4294967295; items/points up to 200.",
+run:"▶ New run",pause:"⏸ Pause",resume:"▶ Resume",step:"One generation",step10:"+10 generations",reset:"Reset",
+vizTitle:"Best solution so far + evolution curve",legBest:"Best fitness",legAvg:"Mean fitness",legDiv:"Diversity (0–1 scale)",
+bestTitle:"Best solution details",copy:"Copy solution",exportJson:"Export JSON",exportCsv:"Export generation history CSV",
+compareTitle:"Five-seed comparison",compareHint:"A full run with five consecutive seeds on your data and settings (capped at 200 generations / population 200 so the browser never freezes — the cap is announced if applied). This tells you whether your result is stable or a lucky seed.",
+compareRun:"Run seed comparison",
+logTitle:"Event log",howTitle:"How to use",
+howSteps:["Pick a problem and enter your real data (items and weights, points, a function, or queen count).","Set population, generations, mutation, crossover and seed.","Press “New run” and watch the dashboard and live drawing generation by generation.","Pause or step one generation to inspect evolution, then resume.","Try different seeds and settings, and compare five seeds to measure stability.","Copy the best solution or export it as JSON; export the generation history as CSV."],
+honestNote:"Honestly: a genetic algorithm is a heuristic search — it usually finds excellent solutions but never guarantees the mathematical optimum, especially with few generations. That is why seed comparison, stagnation and diversity exist here: real tools to judge your result yourself.",
+contactLabel:"Contact:",sabTitle:"Sabouna AI",sabSend:"Send",sabPh:"Ask Sabouna about the project or your result…",
+statusIdle:"Ready — no run yet",statusRunning:"Evolution running…",statusPaused:"Paused",statusDone:"Run complete",
+bestValue:"Best feasible value (within capacity)",bestDist:"Shortest tour so far",bestFunc:"Smallest f(x,y) so far",bestConf:"Fewest queen conflicts",
+noRun:"Nothing has run yet. Press “New run” to watch evolution live.",
+errItems:"Enter 2–200 items as: name, weight, value (exactly three fields, valid numbers) — weight above zero, value zero or more, and capacity above zero.",
+errCities:"Enter 3–200 points as: name, x, y (exactly three fields, valid numbers).",
+errQueens:"Queens count must be between 4 and 16.",
+errParams:"Check settings: population 10–500, generations 10–2000, mutation 0–0.9, crossover 0–1, elites 0–50 and below population, tournament 2–12, integer seed 0–4294967295.",
+logStart:"New run started",logDone:"Run completed at generation",logNewBest:"New best at generation",logReset:"Reset done",logCompare:"Seed comparison complete",logExport:"Exported",logCopy:"Solution copied to clipboard",logPause:"Paused at generation",logResume:"Resumed from generation",
+thItem:"Item",thWeight:"Weight",thValue:"Value",thIn:"In knapsack?",yes:"Yes ✓",no:"No",
+thStop:"Stop",thPoint:"Point",thLeg:"Leg distance",thSeed:"Seed",thBest:"Best objective",thGenBest:"Generation best found",thEvals:"Evaluations",
+totalWeight:"Total weight",totalValue:"Total value",capacity:"Capacity",tourLen:"Total tour length",route:"Route",
+funcAt:"at point",conflicts:"diagonal conflicts",solution:"Solution",mean:"Mean",std:"Std deviation",bestOf5:"Best of five",capped:"Comparison cap applied (generations/population)",
+vizKnapsack:"Item bars: green inside the knapsack, grey outside — sorted by value-to-weight ratio.",
+vizTsp:"Current best tour through your points; the start is marked.",
+vizFunction:"Real heatmap of the function (lighter = smaller), current population dots, star = best individual.",
+vizQueens:"Current best queen board; diagonal conflicts are counted for real.",
+funcInfo:{rastrigin:"Rastrigin: many local minima trap search — global optimum f=0 at (0,0). Search range [-5.12, 5.12].",ackley:"Ackley: nearly flat surface with a deep central hole — optimum f=0 at (0,0). Range [-5, 5].",rosenbrock:"Rosenbrock: a narrow curved banana valley — optimum f=0 at (1,1). Range [-2, 2].",sphere:"Sphere: the simplest convex function — optimum f=0 at (0,0). Range [-5.12, 5.12]."},
+noFeasible:"No within-capacity solution yet — evolution is running but no feasible individual has appeared. Try a larger capacity or more generations.",emptyBag:"Empty knapsack (no items)",returnLeg:"return to start",total:"Total",vizShown:"shown in drawing",compareNone:"No feasible solution in any seed — check capacity and data.",comparePartial:"Seeds without a feasible solution are excluded from the mean; values counted",copyFail:"Automatic copy failed — copy manually:",sabHello:"Hi! I'm Sabouna AI 🔴 I explain this lab and answer about your current result from your actual data. Try a quick question or type your own.",
+quick:["What is this project?","How do I use it?","What is my best result so far?","What does diversity mean?","How do I choose mutation?"],
+thinking:"Sabouna is thinking",unavailable:"Sorry, the general-answer service is unavailable right now. Project and data questions are always answered locally — try asking about the project or your result."}
+};
+let lang="ar";try{const v=localStorage.getItem("ga-lang");if(v==="ar"||v==="en")lang=v;}catch(e){}
+const t=k=>I18N[lang][k]||k;
+
+const SAMPLE_ITEMS=`Laptop,12,90
+Camera,6,65
+Drone,9,80
+Tent,14,55
+Water tank,18,60
+Food box,10,48
+Generator,22,95
+Tools kit,8,42
+Solar panel,11,58
+Medical kit,5,50
+Rope set,4,25
+Battery pack,7,44
+Satellite phone,3,70
+Winter gear,9,38`;
+const SAMPLE_CITIES=`Baghdad,44.4,33.3
+Basra,47.8,30.5
+Mosul,43.1,36.3
+Erbil,44.0,36.2
+Kirkuk,44.4,35.5
+Najaf,44.3,32.0
+Karbala,44.0,32.6
+Nasiriyah,46.3,31.0
+Amarah,47.1,31.8
+Ramadi,43.3,33.4
+Sulaymaniyah,45.4,35.6
+Duhok,43.0,36.9
+Hillah,44.4,32.5
+Kut,45.8,32.5`;
+$("itemsInput").value=SAMPLE_ITEMS;
+$("citiesInput").value=SAMPLE_CITIES;
+
+let problem="knapsack";
+let state=null, running=false, rafId=null, runStartedAt=0, computeMs=0;
+let compareRows=null,compareMeta=null;
+</script>
+<script>
+/* ===== Genetic algorithm engine (real, seeded) ===== */
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};}
+const FUNCS={
+ sphere:{bounds:[-5.12,5.12],f:(x,y)=>x*x+y*y},
+ rastrigin:{bounds:[-5.12,5.12],f:(x,y)=>20+(x*x-10*Math.cos(2*Math.PI*x))+(y*y-10*Math.cos(2*Math.PI*y))},
+ ackley:{bounds:[-5,5],f:(x,y)=>-20*Math.exp(-0.2*Math.sqrt(0.5*(x*x+y*y)))-Math.exp(0.5*(Math.cos(2*Math.PI*x)+Math.cos(2*Math.PI*y)))+Math.E+20},
+ rosenbrock:{bounds:[-2,2],f:(x,y)=>(1-x)*(1-x)+100*Math.pow(y-x*x,2)}
+};
+function parseLines(text){return text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>line.split(",").map(s=>s.trim()));}
+function strictNum(v){if(v===undefined||v===""||!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(v))return NaN;const n=Number(v);return isFinite(n)?n:NaN;}
+function readProblem(){
+ if(problem==="knapsack"){
+   const rows=parseLines($("itemsInput").value);
+   const items=rows.map(r=>({name:r[0],weight:strictNum(r[1]),value:strictNum(r[2]),fields:r.length}));
+   const cap=strictNum($("capacityInput").value.trim());
+   if(items.length<2||items.length>200||items.some(i=>!i.name||i.fields!==3||!(i.weight>0)||!(i.value>=0))||!(cap>0))return{error:t("errItems")};
+   return{type:"knapsack",items,capacity:cap,n:items.length,
+     maxRatio:Math.max(...items.map(i=>i.value/i.weight))};
+ }
+ if(problem==="tsp"){
+   const rows=parseLines($("citiesInput").value);
+   const pts=rows.map(r=>({name:r[0],x:strictNum(r[1]),y:strictNum(r[2]),fields:r.length}));
+   if(pts.length<3||pts.length>200||pts.some(p=>!p.name||p.fields!==3||!isFinite(p.x)||!isFinite(p.y)||Math.abs(p.x)>1e9||Math.abs(p.y)>1e9))return{error:t("errCities")};
+   return{type:"tsp",pts,n:pts.length};
+ }
+ if(problem==="function"){
+   const name=$("funcSelect").value;
+   return{type:"function",name,bounds:FUNCS[name].bounds,n:2};
+ }
+ const n=strictNum($("queensN").value.trim());
+ if(!Number.isInteger(n)||n<4||n>16)return{error:t("errQueens")};
+ return{type:"queens",n};
+}
+function readParams(){
+ const num=id=>strictNum($(id).value.trim());
+ const p={pop:num("popInput"),gens:num("genInput"),mut:num("mutInput"),cross:num("crossInput"),
+  elite:num("eliteInput"),tour:num("tourInput"),seed:num("seedInput")};
+ if(!Number.isInteger(p.pop)||p.pop<10||p.pop>500||!Number.isInteger(p.gens)||p.gens<10||p.gens>2000
+   ||!(p.mut>=0&&p.mut<=0.9)||!(p.cross>=0&&p.cross<=1)
+   ||!Number.isInteger(p.elite)||p.elite<0||p.elite>50||p.elite>=p.pop
+   ||!Number.isInteger(p.tour)||p.tour<2||p.tour>12
+   ||!Number.isInteger(p.seed)||p.seed<0||p.seed>4294967295)return{error:t("errParams")};
+ return p;
+}
+function shuffled(n,rng){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function randomGenome(prob,rng){
+ if(prob.type==="knapsack")return prob.items.map(()=>rng()<0.5?1:0);
+ if(prob.type==="function"){const[lo,hi]=prob.bounds;return[lo+rng()*(hi-lo),lo+rng()*(hi-lo)];}
+ return shuffled(prob.n,rng);
+}
+function evaluate(prob,g){
+ /* returns {score (maximise), objective (real-world), feasible} */
+ if(prob.type==="knapsack"){
+   let w=0,v=0;g.forEach((b,i)=>{if(b){w+=prob.items[i].weight;v+=prob.items[i].value;}});
+   const excess=Math.max(0,w-prob.capacity);
+   return{score:v-excess*(prob.maxRatio||0)*1.5,objective:v,feasible:excess===0,weight:w};
+ }
+ if(prob.type==="tsp"){
+   let d=0;for(let i=0;i<g.length;i++){const a=prob.pts[g[i]],b=prob.pts[g[(i+1)%g.length]];d+=Math.hypot(a.x-b.x,a.y-b.y);}
+   return{score:-d,objective:d,feasible:true};
+ }
+ if(prob.type==="function"){
+   const v=FUNCS[prob.name].f(g[0],g[1]);
+   return{score:-v,objective:v,feasible:true};
+ }
+ let conf=0;for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)if(Math.abs(g[i]-g[j])===j-i)conf++;
+ return{score:-conf,objective:conf,feasible:conf===0};
+}
+function diversity(prob,pop,rng){
+ const pairs=Math.min(220,pop.length*4);let sum=0,cnt=0;
+ for(let k=0;k<pairs;k++){
+   const a=pop[Math.floor(rng()*pop.length)].g,b=pop[Math.floor(rng()*pop.length)].g;
+   if(a===b)continue;cnt++;
+   if(prob.type==="knapsack"){let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;sum+=d/a.length;}
+   else if(prob.type==="function"){const[lo,hi]=prob.bounds;sum+=Math.min(1,Math.hypot(a[0]-b[0],a[1]-b[1])/((hi-lo)*Math.SQRT2));}
+   else{let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;sum+=d/a.length;}
+ }
+ return cnt?sum/cnt:0;
+}
+function createState(prob,params){
+ const rng=mulberry32(params.seed);
+ const st={prob,params,rng,gen:0,pop:[],evals:0,history:[],bestEver:null,bestGen:0,initialObjective:null,stag:0,lastBestScore:-Infinity,done:false};
+ for(let i=0;i<params.pop;i++){const g=randomGenome(prob,rng);st.pop.push({g,...evaluate(prob,g)});st.evals++;}
+ recordGen(st,true);
+ if(prob.type==="queens"&&st.current.bestObjective===0)st.done=true;
+ return st;
+}
+function recordGen(st,first){
+ const sorted=[...st.pop].sort((a,b)=>b.score-a.score);
+ const best=sorted[0];
+ const avg=st.pop.reduce((s,i)=>s+i.score,0)/st.pop.length;
+ let bestObjective,bestGenome;
+ if(st.prob.type==="knapsack"){
+   const feas=st.pop.filter(i=>i.feasible).sort((a,b)=>b.objective-a.objective)[0];
+   if(feas){bestObjective=feas.objective;bestGenome=feas.g;}
+   else{bestObjective=null;bestGenome=best.g;}
+ }else{bestObjective=best.objective;bestGenome=best.g;}
+ const div=diversity(st.prob,st.pop,st.rng);
+ st.current={bestScore:best.score,avgScore:avg,diversity:div,bestObjective,bestGenome:[...bestGenome]};
+ if(st.initialObjective===null&&bestObjective!==null)st.initialObjective=bestObjective;
+ if(best.score>st.lastBestScore)st.lastBestScore=best.score;
+ if(bestObjective!==null&&(!st.bestEver||betterObjective(st.prob,bestObjective,st.bestEver.objective))){
+   st.bestEver={objective:bestObjective,genome:[...bestGenome]};st.bestGen=st.gen;st.stag=0;
+ }else if(!first)st.stag++;
+ st.history.push({gen:st.gen,bestScore:best.score,avgScore:avg,diversity:div,bestObjective});
+}
+function betterObjective(prob,a,b){return prob.type==="knapsack"?a>b:a<b;}
+function tournament(st){
+ let winner=null;
+ for(let i=0;i<st.params.tour;i++){
+   const c=st.pop[Math.floor(st.rng()*st.pop.length)];
+   if(!winner||c.score>winner.score)winner=c;
+ }
+ return winner.g;
+}
+function crossover(prob,a,b,rng){
+ if(prob.type==="knapsack")return a.map((v,i)=>rng()<0.5?v:b[i]);
+ if(prob.type==="function"){
+   const[lo,hi]=prob.bounds;
+   return a.map((v,i)=>{const d=Math.abs(v-b[i]);const mn=Math.min(v,b[i])-0.5*d,mx=Math.max(v,b[i])+0.5*d;
+     return Math.max(lo,Math.min(hi,mn+rng()*(mx-mn)));});
+ }
+ /* order crossover OX for permutations */
+ const n=a.length;let s=Math.floor(rng()*n),e=Math.floor(rng()*n);if(s>e)[s,e]=[e,s];
+ const child=new Array(n).fill(-1);const used=new Set();
+ for(let i=s;i<=e;i++){child[i]=a[i];used.add(a[i]);}
+ let pos=(e+1)%n;
+ for(let k=0;k<n;k++){const v=b[(e+1+k)%n];if(!used.has(v)){child[pos]=v;pos=(pos+1)%n;}}
+ return child;
+}
+function mutate(prob,g,mut,rng){
+ const c=[...g];
+ if(prob.type==="knapsack"){for(let i=0;i<c.length;i++)if(rng()<mut)c[i]=c[i]?0:1;return c;}
+ if(prob.type==="function"){
+   const[lo,hi]=prob.bounds,sigma=(hi-lo)*0.08;
+   for(let i=0;i<2;i++)if(rng()<mut){
+     let u=0,v=0;while(!u)u=rng();while(!v)v=rng();
+     const gauss=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+     c[i]=Math.max(lo,Math.min(hi,c[i]+gauss*sigma));
+   }
+   return c;
+ }
+ if(rng()<mut){
+   if(rng()<0.5){const i=Math.floor(rng()*c.length),j=Math.floor(rng()*c.length);[c[i],c[j]]=[c[j],c[i]];}
+   else{let s=Math.floor(rng()*c.length),e=Math.floor(rng()*c.length);if(s>e)[s,e]=[e,s];
+     while(s<e){[c[s],c[e]]=[c[e],c[s]];s++;e--;}}
+ }
+ return c;
+}
+function stepGeneration(st){
+ if(st.done)return;
+ const sorted=[...st.pop].sort((a,b)=>b.score-a.score);
+ const next=sorted.slice(0,st.params.elite).map(i=>({g:[...i.g],score:i.score,objective:i.objective,feasible:i.feasible,weight:i.weight}));
+ while(next.length<st.params.pop){
+   const p1=tournament(st),p2=tournament(st);
+   let child=st.rng()<st.params.cross?crossover(st.prob,p1,p2,st.rng):[...p1];
+   child=mutate(st.prob,child,st.params.mut,st.rng);
+   next.push({g:child,...evaluate(st.prob,child)});st.evals++;
+ }
+ st.pop=next;st.gen++;
+ recordGen(st,false);
+ if(st.gen>=st.params.gens)st.done=true;
+ if(st.prob.type==="queens"&&st.current.bestObjective===0)st.done=true;
+}
+function improvementPct(st){
+ if(!st||st.initialObjective===null||!st.bestEver)return null;
+ const a=st.initialObjective,b=st.bestEver.objective;
+ if(st.prob.type==="knapsack")return a>0?(b-a)/a*100:null;
+ return a>0?(a-b)/a*100:0;
+}
+</script>
+<script>
+/* ===== Rendering ===== */
+function bestLabelKey(){return{knapsack:"bestValue",tsp:"bestDist",function:"bestFunc",queens:"bestConf"}[problem];}
+function setStatus(kind){
+ const pill=$("statusPill");
+ pill.textContent=t(kind==="run"?"statusRunning":kind==="pause"?"statusPaused":kind==="done"?"statusDone":"statusIdle");
+ pill.className="pill "+(kind==="run"?"ok":kind==="done"?"ok":"warn");
+ $("statusText").textContent=state?`${t("kGen")}: ${state.gen} / ${state.params.gens}`:"";
+}
+function renderDashboard(){
+ $("kBestL").textContent=t(bestLabelKey());
+ if(!state){["kGen","kStag","kEval"].forEach(id=>$(id).textContent="0");
+   ["kBest","kAvg","kDiv","kImprove"].forEach(id=>$(id).textContent="—");
+   $("kTime").textContent="0ms";$("progBar").style.width="0%";
+   $("progWrap").setAttribute("aria-valuenow","0");return;}
+ const c=state.current;
+ $("kGen").textContent=state.gen;
+ $("kBest").textContent=state.bestEver?fmt(state.bestEver.objective,state.prob.type==="function"?6:2):"—";
+ $("kAvg").textContent=fmt(c.avgScore,Math.abs(c.avgScore)<0.01&&c.avgScore!==0?6:2);
+ $("kDiv").textContent=fmt(c.diversity,3);
+ const imp=improvementPct(state);
+ $("kImprove").textContent=imp===null?"—":fmt(imp,1)+"%";
+ $("kStag").textContent=state.stag;
+ $("kEval").textContent=state.evals.toLocaleString();
+ $("kTime").textContent=computeMs<1000?Math.round(computeMs)+"ms":fmt(computeMs/1000,2)+"s";
+ const pct=Math.min(100,state.gen/state.params.gens*100);
+ $("progBar").style.width=pct+"%";
+ $("progWrap").setAttribute("aria-valuenow",String(Math.round(pct)));
+ $("statusText").textContent=`${t("kGen")}: ${state.gen} / ${state.params.gens}`;
+}
+function setupCanvas(cv){const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);return ctx;}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
+function drawViz(){
+ const cv=$("vizCanvas"),ctx=setupCanvas(cv),W=cv.width,H=cv.height;
+ $("vizLegend").textContent=t({knapsack:"vizKnapsack",tsp:"vizTsp",function:"vizFunction",queens:"vizQueens"}[problem]);
+ if(!state||!state.bestEver){
+   ctx.fillStyle="rgba(255,255,255,.75)";ctx.font="18px Segoe UI,Tahoma";ctx.textAlign="center";
+   const msg=state?t("noFeasible"):t("noRun");
+   const words=msg.split(" ");let line="",yy=H/2-14;
+   words.forEach(w=>{if((line+" "+w).length>52){ctx.fillText(line,W/2,yy);yy+=26;line=w;}else line=line?line+" "+w:w;});
+   if(line)ctx.fillText(line,W/2,yy);
+   return;
+ }
+ const prob=state.prob,g=state.bestEver.genome;
+ if(prob.type==="knapsack"){
+   let order=prob.items.map((it,i)=>({...it,i,ratio:it.value/it.weight})).sort((a,b)=>b.ratio-a.ratio);
+   if(order.length>28){
+     const sel=order.filter(it=>g[it.i]===1),rest=order.filter(it=>g[it.i]!==1);
+     order=[...sel,...rest].slice(0,28);
+     $("vizLegend").textContent=t("vizKnapsack")+" ("+t("vizShown")+": 28/"+prob.items.length+")";
+   }
+   const maxV=Math.max(...prob.items.map(i=>i.value));
+   const rowH=Math.min(30,(H-70)/order.length);
+   ctx.font="14px Segoe UI,Tahoma";
+   order.forEach((it,k)=>{
+     const y=34+k*rowH,inside=g[it.i]===1;
+     const labelW=150,barMax=W-labelW-90;
+     ctx.fillStyle="rgba(255,255,255,.85)";ctx.textAlign=lang==="ar"?"right":"left";
+     ctx.fillText(it.name.slice(0,18),lang==="ar"?labelW-8:8,y+rowH*0.68);
+     const x0=lang==="ar"?labelW: labelW;
+     ctx.fillStyle="rgba(255,255,255,.10)";
+     rr(ctx,x0,y+3,barMax,rowH-8,6);ctx.fill();
+     const grad=ctx.createLinearGradient(x0,0,x0+barMax,0);
+     if(inside){grad.addColorStop(0,"#2ee6a8");grad.addColorStop(1,"#00d4ff");}
+     else{grad.addColorStop(0,"rgba(255,255,255,.28)");grad.addColorStop(1,"rgba(255,255,255,.16)");}
+     ctx.fillStyle=grad;rr(ctx,x0,y+3,Math.max(6,barMax*it.value/maxV),rowH-8,6);ctx.fill();
+     ctx.fillStyle="rgba(255,255,255,.8)";ctx.textAlign="left";
+     ctx.fillText(`${fmt(it.value,2)} / ${fmt(it.weight,2)}`,x0+barMax+8,y+rowH*0.68);
+   });
+   const ev=evaluate(prob,g);
+   const pct=Math.min(1,ev.weight/prob.capacity);
+   ctx.fillStyle="rgba(255,255,255,.12)";rr(ctx,30,H-34,W-60,16,8);ctx.fill();
+   ctx.fillStyle=ev.feasible?"#2ee6a8":"#ff4d6d";
+   rr(ctx,30,H-34,(W-60)*pct,16,8);ctx.fill();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 13px Segoe UI,Tahoma";
+   ctx.fillText(`${t("totalWeight")}: ${fmt(ev.weight,1)} / ${t("capacity")}: ${fmt(prob.capacity,1)}`,W/2,H-21);
+ }
+ else if(prob.type==="tsp"){
+   const xs=prob.pts.map(p=>p.x),ys=prob.pts.map(p=>p.y);
+   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+   const pad=46,sx=(W-2*pad)/Math.max(1e-9,maxX-minX),sy=(H-2*pad)/Math.max(1e-9,maxY-minY),s=Math.min(sx,sy);
+   const px=p=>[pad+(p.x-minX)*s+(W-2*pad-(maxX-minX)*s)/2,H-pad-(p.y-minY)*s-(H-2*pad-(maxY-minY)*s)/2];
+   ctx.strokeStyle="rgba(255,255,255,.08)";ctx.lineWidth=1;
+   for(let i=0;i<=6;i++){ctx.beginPath();ctx.moveTo(pad+i*(W-2*pad)/6,pad);ctx.lineTo(pad+i*(W-2*pad)/6,H-pad);ctx.stroke();
+     ctx.beginPath();ctx.moveTo(pad,pad+i*(H-2*pad)/6);ctx.lineTo(W-pad,pad+i*(H-2*pad)/6);ctx.stroke();}
+   const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,"#7c5cff");grad.addColorStop(.5,"#00d4ff");grad.addColorStop(1,"#2ee6a8");
+   ctx.strokeStyle=grad;ctx.lineWidth=3;ctx.lineJoin="round";ctx.beginPath();
+   g.forEach((idx,k)=>{const[x,y]=px(prob.pts[idx]);k?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+   ctx.closePath();ctx.stroke();
+   ctx.font="13px Segoe UI,Tahoma";ctx.textAlign="center";
+   g.forEach((idx,k)=>{
+     const[x,y]=px(prob.pts[idx]);
+     ctx.beginPath();ctx.arc(x,y,k===0?10:7,0,7);
+     ctx.fillStyle=k===0?"#ff4d6d":"#0b1020";ctx.fill();
+     ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+     ctx.fillStyle="#fff";ctx.font="bold 11px Segoe UI";ctx.fillText(String(k+1),x,y+4);
+     ctx.font="13px Segoe UI,Tahoma";ctx.fillStyle="rgba(255,255,255,.85)";
+     ctx.fillText(prob.pts[idx].name,x,y-15);
+   });
+ }
+ else if(prob.type==="function"){
+   const[lo,hi]=prob.bounds;
+   if(!drawViz._heat||drawViz._heatName!==prob.name){
+     const grid=72,cw=W/grid,ch=H/grid;
+     const off=document.createElement("canvas");off.width=W;off.height=H;
+     const octx=off.getContext("2d");
+     let mn=Infinity,mx=-Infinity;const vals=[];
+     for(let j=0;j<grid;j++){vals.push([]);for(let i=0;i<grid;i++){
+       const x=lo+(hi-lo)*i/(grid-1),y=hi-(hi-lo)*j/(grid-1);
+       const v=Math.log1p(FUNCS[prob.name].f(x,y));vals[j].push(v);
+       if(v<mn)mn=v;if(v>mx)mx=v;}}
+     for(let j=0;j<grid;j++)for(let i=0;i<grid;i++){
+       const u=(vals[j][i]-mn)/Math.max(1e-9,mx-mn);
+       octx.fillStyle=`rgb(${Math.round(20+u*90)},${Math.round(16+(1-u)*120)},${Math.round(60+(1-u)*160)})`;
+       octx.fillRect(i*cw,j*ch,cw+1,ch+1);
+     }
+     drawViz._heat=off;drawViz._heatName=prob.name;
+   }
+   ctx.drawImage(drawViz._heat,0,0);
+   const toPx=([x,y])=>[(x-lo)/(hi-lo)*W,(hi-y)/(hi-lo)*H];
+   ctx.fillStyle="rgba(255,255,255,.75)";
+   state.pop.forEach(ind=>{const[x,y]=toPx(ind.g);ctx.beginPath();ctx.arc(x,y,2.4,0,7);ctx.fill();});
+   const[bx,by]=toPx(g);
+   ctx.fillStyle="#ffc24d";ctx.strokeStyle="#fff";ctx.lineWidth=1.6;
+   ctx.beginPath();
+   for(let k=0;k<10;k++){const ang=-Math.PI/2+k*Math.PI/5,rad=k%2?6:14;
+     const x=bx+Math.cos(ang)*rad,y=by+Math.sin(ang)*rad;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+   ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle="rgba(255,255,255,.9)";ctx.font="13px Segoe UI";ctx.textAlign="left";
+   ctx.fillText(`x ∈ [${lo}, ${hi}]`,10,H-10);
+   ctx.textAlign="right";ctx.fillText(`f = ${fmt(state.bestEver.objective,5)}`,W-10,H-10);
+ }
+ else{
+   const n=prob.n,size=Math.min(W,H)-50,cell=size/n,ox=(W-size)/2,oy=(H-size)/2;
+   for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+     ctx.fillStyle=(r+c)%2?"rgba(124,92,255,.34)":"rgba(255,255,255,.13)";
+     ctx.fillRect(ox+c*cell,oy+r*cell,cell,cell);
+   }
+   ctx.strokeStyle="rgba(255,77,109,.65)";ctx.lineWidth=2;
+   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(g[i]-g[j])===j-i){
+     ctx.beginPath();ctx.moveTo(ox+i*cell+cell/2,oy+g[i]*cell+cell/2);
+     ctx.lineTo(ox+j*cell+cell/2,oy+g[j]*cell+cell/2);ctx.stroke();
+   }
+   ctx.font=`${Math.floor(cell*0.72)}px serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+   for(let c=0;c<n;c++){ctx.fillStyle="#ffd7de";ctx.fillText("♛",ox+c*cell+cell/2,oy+g[c]*cell+cell/2+2);}
+   ctx.textBaseline="alphabetic";
+ }
+}
+function drawChart(){
+ const cv=$("chartCanvas"),ctx=setupCanvas(cv),W=cv.width,H=cv.height,pad=44;
+ ctx.strokeStyle="rgba(255,255,255,.14)";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=pad+i*(H-2*pad)/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-14,y);ctx.stroke();}
+ if(!state||state.history.length<2){
+   ctx.fillStyle="rgba(255,255,255,.55)";ctx.font="19px Segoe UI,Tahoma";ctx.textAlign="center";
+   ctx.fillText(t("noRun"),W/2,H/2);return;
+ }
+ const h=state.history;
+ const scores=h.flatMap(p=>[p.bestScore,p.avgScore]);
+ let mn=Math.min(...scores),mx=Math.max(...scores);if(mx-mn<1e-9){mx+=1;mn-=1;}
+ const X=i=>pad+i/(h.length-1)*(W-pad-18);
+ const Y=v=>H-pad-(v-mn)/(mx-mn)*(H-2*pad);
+ const line=(key,color,width,dash,scale)=>{
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash||[]);ctx.lineJoin="round";ctx.beginPath();
+   h.forEach((p,i)=>{const y=scale?H-pad-p[key]*(H-2*pad):Y(p[key]);i?ctx.lineTo(X(i),y):ctx.moveTo(X(i),y);});
+   ctx.stroke();ctx.setLineDash([]);
+ };
+ line("avgScore","#7c5cff",2.4);
+ line("diversity","#ffc24d",2,[6,5],true);
+ line("bestScore","#2ee6a8",3.2);
+ ctx.fillStyle="rgba(255,255,255,.8)";ctx.font="13px Segoe UI";ctx.textAlign="left";
+ const dec=Math.abs(mx)<0.01&&mx!==0?6:2;
+ ctx.fillText(fmt(mx,dec),6,pad+4);ctx.fillText(fmt(mn,dec),6,H-pad+4);
+ ctx.fillStyle="#ffc24d";ctx.textAlign="right";
+ ctx.fillText("1",W-16,pad+4);ctx.fillText("0",W-16,H-pad+4);
+ ctx.fillStyle="rgba(255,255,255,.8)";ctx.textAlign="left";
+ ctx.fillText(`${t("kGen")} 0`,pad,H-12);
+ ctx.textAlign="right";ctx.fillText(`${t("kGen")} ${h[h.length-1].gen}`,W-16,H-12);
+}
+function bestSolutionText(){
+ if(!state||!state.bestEver)return "";
+ const prob=state.prob,g=state.bestEver.genome;
+ if(prob.type==="knapsack"){
+   const ev=evaluate(prob,g);
+   const names=prob.items.filter((_,i)=>g[i]).map(i=>i.name).join(", ")||t("emptyBag");
+   return `${t("solution")}: ${names} | ${t("totalValue")}: ${fmt(ev.objective,2)} | ${t("totalWeight")}: ${fmt(ev.weight,2)} / ${t("capacity")}: ${fmt(prob.capacity,2)}`;
+ }
+ if(prob.type==="tsp"){
+   const names=g.map(i=>prob.pts[i].name);
+   return `${t("route")}: ${names.join(" → ")} → ${names[0]} | ${t("tourLen")}: ${fmt(state.bestEver.objective,3)}`;
+ }
+ if(prob.type==="function")return `f(${fmt(g[0],6)}, ${fmt(g[1],6)}) = ${fmt(state.bestEver.objective,6)}`;
+ return `${t("solution")}: [${g.map(r=>r+1).join(", ")}] | ${state.bestEver.objective} ${t("conflicts")}`;
+}
+function renderBest(){
+ $("bestTitle").textContent=t("bestTitle");
+ const wrap=$("bestTableWrap"),detail=$("bestDetail");
+ if(!state||!state.bestEver){detail.textContent=state?t("noFeasible"):t("noRun");wrap.innerHTML="";return;}
+ const prob=state.prob,g=state.bestEver.genome;
+ detail.textContent=bestSolutionText();
+ if(prob.type==="knapsack"){
+   wrap.innerHTML=`<table><thead><tr><th>${t("thItem")}</th><th>${t("thWeight")}</th><th>${t("thValue")}</th><th>${t("thIn")}</th></tr></thead><tbody>${
+     prob.items.map((it,i)=>`<tr class="${g[i]?"sel":""}"><td>${esc(it.name)}</td><td>${fmt(it.weight,2)}</td><td>${fmt(it.value,2)}</td><td><span class="pill ${g[i]?"ok":"no"}">${g[i]?t("yes"):t("no")}</span></td></tr>`).join("")
+   }</tbody></table>`;
+ }else if(prob.type==="tsp"){
+   let rows="";
+   g.forEach((idx,k)=>{
+     const a=prob.pts[idx],b=prob.pts[g[(k+1)%g.length]];
+     const last=k===g.length-1;
+     rows+=`<tr><td>${k+1}</td><td>${esc(a.name)}${last?" ("+esc(t("returnLeg"))+")":""}</td><td>${fmt(Math.hypot(a.x-b.x,a.y-b.y),3)}</td></tr>`;
+   });
+   wrap.innerHTML=`<table><thead><tr><th>${t("thStop")}</th><th>${t("thPoint")}</th><th>${t("thLeg")}</th></tr></thead><tbody>${rows}<tr class="sel"><td></td><td><strong>${esc(t("total"))}</strong></td><td><strong>${fmt(state.bestEver.objective,3)}</strong></td></tr></tbody></table>`;
+ }else wrap.innerHTML="";
+}
+let lastBestSig=null;
+function renderAll(){
+ renderDashboard();drawViz();drawChart();
+ const sig=state&&state.bestEver?lang+state.prob.type+state.bestEver.objective+state.bestEver.genome.join(",")
+   :lang+"none"+(state?"run":"idle");
+ if(sig!==lastBestSig){lastBestSig=sig;renderBest();}
+}
+function logEvent(msg){
+ const el=$("eventLog"),time=new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB");
+ const div=document.createElement("div");
+ div.innerHTML=`<span class="t">[${esc(time)}]</span> ${esc(msg)}`;
+ el.prepend(div);
+ while(el.children.length>60)el.lastChild.remove();
+}
+</script>
+<script>
+/* ===== Controls ===== */
+function showError(msg){const e=$("errBox");if(msg){e.textContent=msg;e.classList.add("show");}else e.classList.remove("show");}
+function initRun(){
+ const prob=readProblem();if(prob.error){showError(prob.error);return false;}
+ const params=readParams();if(params.error){showError(params.error);return false;}
+ showError("");
+ state=createState(prob,params);computeMs=0;
+ logEvent(`${t("logStart")} — ${t({knapsack:"pKnapsack",tsp:"pTsp",function:"pFunction",queens:"pQueens"}[prob.type])} · seed=${params.seed} · pop=${params.pop}`);
+ renderAll();return true;
+}
+let lastLoggedBest=null;
+function advance(gens){
+ if(!state||state.done)return;
+ const t0=performance.now();
+ for(let i=0;i<gens&&!state.done;i++){
+   const before=state.bestEver?state.bestEver.objective:null;
+   stepGeneration(state);
+   const after=state.bestEver?state.bestEver.objective:null;
+   if(after!==null&&after!==before&&state.gen%5===0)
+     logEvent(`${t("logNewBest")} ${state.gen}: ${fmt(after,4)}`);
+ }
+ renderAll();
+ computeMs+=performance.now()-t0;
+ renderDashboard();
+ if(state.done){stopLoop();setStatus("done");$("pauseBtn").disabled=true;
+   logEvent(`${t("logDone")} ${state.gen} — ${bestSolutionText()}`);}
+}
+function loop(){
+ if(!running)return;
+ advance(parseInt($("speedSelect").value,10)||2);
+ if(running&&state&&!state.done)rafId=requestAnimationFrame(loop);
+}
+function stopLoop(){running=false;if(rafId)cancelAnimationFrame(rafId);rafId=null;
+ $("pauseBtn").textContent=t("resume");}
+$("runBtn").addEventListener("click",()=>{
+ const probCheck=readProblem(),paramsCheck=probCheck.error?null:readParams();
+ if(probCheck.error||paramsCheck.error){showError(probCheck.error||paramsCheck.error);return;}
+ stopLoop();
+ if(!initRun())return;
+ running=true;setStatus("run");
+ $("pauseBtn").disabled=false;$("pauseBtn").textContent=t("pause");
+ rafId=requestAnimationFrame(loop);
+});
+$("pauseBtn").addEventListener("click",()=>{
+ if(!state||state.done)return;
+ if(running){stopLoop();setStatus("pause");logEvent(`${t("logPause")} ${state.gen}`);}
+ else{running=true;setStatus("run");$("pauseBtn").textContent=t("pause");
+   logEvent(`${t("logResume")} ${state.gen}`);rafId=requestAnimationFrame(loop);}
+});
+function stepBy(n){
+ stopLoop();
+ if(!state&&!initRun())return;
+ if(state.done){setStatus("done");return;}
+ $("pauseBtn").disabled=false;
+ advance(n);
+ if(state&&!state.done)setStatus("pause");
+}
+$("stepBtn").addEventListener("click",()=>stepBy(1));
+$("step10Btn").addEventListener("click",()=>stepBy(10));
+$("resetBtn").addEventListener("click",()=>{
+ stopLoop();state=null;computeMs=0;compareRows=null;
+ $("compareWrap").innerHTML="";$("compareSummary").textContent="";
+ $("pauseBtn").disabled=true;showError("");setStatus("idle");renderAll();
+ logEvent(t("logReset"));
+});
+document.querySelectorAll("#tabs .tab").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+   document.querySelectorAll("#tabs .tab").forEach(b=>b.classList.remove("active"));
+   btn.classList.add("active");problem=btn.dataset.prob;
+   ["knapsack","tsp","function","queens"].forEach(p=>$("pane-"+p).hidden=p!==problem);
+   $("mutInput").value={knapsack:"0.08",tsp:"0.20",function:"0.10",queens:"0.30"}[problem];
+   document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b===btn?"true":"false"));
+   stopLoop();state=null;computeMs=0;compareRows=null;compareMeta=null;
+   $("compareWrap").innerHTML="";$("compareSummary").textContent="";
+   $("pauseBtn").disabled=true;showError("");
+   setStatus("idle");renderAll();updateFuncInfo();
+ });
+});
+function updateFuncInfo(){$("funcInfo").textContent=t("funcInfo")[$("funcSelect").value];}
+$("funcSelect").addEventListener("change",updateFuncInfo);
+
+/* ===== Seed comparison ===== */
+function renderCompare(){
+ if(!compareRows)return;
+ const vals=compareRows.map(r=>r.best).filter(v=>v!==null);
+ const dec=compareMeta&&compareMeta.type==="function"?6:3;
+ if(!vals.length){
+   $("compareSummary").textContent=t("compareNone");
+ }else{
+   const mean=vals.reduce((a,v)=>a+v,0)/vals.length;
+   const std=Math.sqrt(vals.reduce((a,v)=>a+(v-mean)*(v-mean),0)/vals.length);
+   const bestOf5=compareMeta.type==="knapsack"?Math.max(...vals):Math.min(...vals);
+   $("compareSummary").textContent=`${t("mean")}: ${fmt(mean,dec)} · ${t("std")}: ${fmt(std,dec)} · ${t("bestOf5")}: ${fmt(bestOf5,dec)}`
+     +(vals.length<5?` · ${t("comparePartial")}: ${vals.length}/5`:"")
+     +(compareMeta.capped?` · ${t("capped")} (${compareMeta.gens} / ${compareMeta.pop})`:"");
+   compareMeta.bestOf5=bestOf5;
+ }
+ $("compareWrap").innerHTML=`<table><thead><tr><th>${t("thSeed")}</th><th>${t("thBest")}</th><th>${t("thGenBest")}</th><th>${t("thEvals")}</th></tr></thead><tbody>${
+   compareRows.map(r=>`<tr class="${r.best!==null&&compareMeta.bestOf5!==undefined&&r.best===compareMeta.bestOf5?"sel":""}"><td>${r.seed}</td><td>${r.best===null?"—":fmt(r.best,dec)}</td><td>${r.best===null?"—":r.gen}</td><td>${r.evals.toLocaleString(lang==="en"?"en-US":"ar-EG-u-nu-latn")}</td></tr>`).join("")
+ }</tbody></table>`;
+}
+$("compareBtn").addEventListener("click",async()=>{
+ const prob=readProblem();if(prob.error){showError(prob.error);return;}
+ const base=readParams();if(base.error){showError(base.error);return;}
+ showError("");
+ const capped=base.gens>200||base.pop>200;
+ const params={...base,gens:Math.min(base.gens,200),pop:Math.min(base.pop,200),
+   elite:Math.min(base.elite,Math.min(base.pop,200)-1)};
+ compareMeta={type:prob.type,capped,gens:params.gens,pop:params.pop};
+ compareRows=[];renderCompare();
+ $("compareBtn").disabled=true;
+ try{
+   for(let k=0;k<5;k++){
+     const st=createState(prob,{...params,seed:base.seed+k});
+     while(!st.done){
+       for(let i=0;i<20&&!st.done;i++)stepGeneration(st);
+       $("compareSummary").textContent=`${k+1}/5 · ${t("kGen")} ${st.gen}/${params.gens}…`;
+       await new Promise(r=>setTimeout(r,0));
+     }
+     compareRows.push({seed:base.seed+k,best:st.bestEver?st.bestEver.objective:null,
+       gen:st.bestGen,evals:st.evals,genome:st.bestEver?st.bestEver.genome:null});
+     renderCompare();
+   }
+   const vals=compareRows.map(r=>r.best).filter(v=>v!==null);
+   logEvent(t("logCompare")+(vals.length?` — ${t("mean")}: ${fmt(vals.reduce((a,v)=>a+v,0)/vals.length,4)}`:" — "+t("compareNone")));
+ }finally{$("compareBtn").disabled=false;renderCompare();}
+});
+
+/* ===== Export / copy ===== */
+function download(name,content,type){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$("copyBtn").addEventListener("click",async()=>{
+ if(!state||!state.bestEver){showError(state?t("noFeasible"):t("noRun"));return;}
+ try{await navigator.clipboard.writeText(bestSolutionText());showError("");logEvent(t("logCopy"));}
+ catch(e){showError(t("copyFail")+" "+bestSolutionText());}
+});
+$("exportJsonBtn").addEventListener("click",()=>{
+ if(!state||!state.bestEver){showError(state?t("noFeasible"):t("noRun"));return;}
+ const prob=state.prob;
+ const input=prob.type==="knapsack"?{items:prob.items.map(({name,weight,value})=>({name,weight,value})),capacity:prob.capacity}
+   :prob.type==="tsp"?{points:prob.pts.map(({name,x,y})=>({name,x,y}))}
+   :prob.type==="function"?{function:prob.name,bounds:prob.bounds}:{queens:prob.n};
+ const payload={project:"ai-genetic-optimization-lab",problem:prob.type,input,
+   params:state.params,bestObjective:state.bestEver.objective,bestGenome:state.bestEver.genome,
+   bestGeneration:state.bestGen,generationsRun:state.gen,evaluations:state.evals,
+   done:state.done,exportedAt:new Date().toISOString(),
+   solutionText:bestSolutionText(),history:state.history,
+   credit:"المبرمج مرتضى / Programmer Mortada"};
+ download(`genetic-${prob.type}-seed${state.params.seed}.json`,JSON.stringify(payload,null,2),"application/json");
+ showError("");logEvent(t("logExport")+" JSON");
+});
+$("exportCsvBtn").addEventListener("click",()=>{
+ if(!state){showError(t("noRun"));return;}
+ const rows=[["generation","best_score","avg_score","diversity","best_objective"],
+   ...state.history.map(h=>[h.gen,h.bestScore,h.avgScore,h.diversity,h.bestObjective===null?"":h.bestObjective])];
+ download(`genetic-${state.prob.type}-seed${state.params.seed}-history.csv`,rows.map(r=>r.join(",")).join("\n"),"text/csv");
+ showError("");logEvent(t("logExport")+" CSV");
+});
+
+/* ===== Language ===== */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("runBtn").textContent=t("run");
+ $("pauseBtn").textContent=running?t("pause"):t("resume");
+ $("stepBtn").textContent=t("step");$("step10Btn").textContent=t("step10");
+ $("resetBtn").textContent=t("reset");
+ $("copyBtn").textContent=t("copy");$("exportJsonBtn").textContent=t("exportJson");
+ $("exportCsvBtn").textContent=t("exportCsv");$("compareBtn").textContent=t("compareRun");
+ $("sabSend").textContent=t("sabSend");$("sabInput").placeholder=t("sabPh");$("sabInput").setAttribute("aria-label",t("sabPh"));
+ $("howSteps").innerHTML=t("howSteps").map(s=>`<li>${esc(s)}</li>`).join("");
+ updateFuncInfo();showError("");setStatus(running?"run":state?(state.done?"done":"pause"):"idle");renderCompare();
+ renderAll();renderQuick();
+ try{localStorage.setItem("ga-lang",lang);}catch(e){}
+}
+$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang();});
+
+/* ===== Sabouna AI assistant ===== */
+const sabPanel=$("sabPanel"),sabMsgs=$("sabMsgs");
+let sabHistory=[],sabGreeted=false;
+function setSab(open){
+ sabPanel.classList.toggle("open",open);
+ $("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+ if(open&&!sabGreeted){sabGreeted=true;addMsg(t("sabHello"),"bot");}
+}
+$("sabBtn").addEventListener("click",()=>setSab(!sabPanel.classList.contains("open")));
+$("sabClose").addEventListener("click",()=>{setSab(false);$("sabBtn").focus();});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&sabPanel.classList.contains("open")){setSab(false);$("sabBtn").focus();}
+});
+function moveEyes(e){
+ const btn=$("sabBtn"),r=btn.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;
+ const move=Math.min(4,d/40);
+ btn.querySelectorAll(".pupil").forEach(p=>{
+   p.style.transform=`translate(${dx/d*move}px,${dy/d*move}px)`;
+ });
+}
+document.addEventListener("pointermove",moveEyes);
+document.addEventListener("pointerdown",moveEyes);
+function addMsg(text,who){
+ const div=document.createElement("div");div.className="msg "+who;div.textContent=text;
+ sabMsgs.appendChild(div);sabMsgs.scrollTop=sabMsgs.scrollHeight;return div;
+}
+function renderQuick(){
+ $("sabQuick").innerHTML="";
+ t("quick").forEach(q=>{
+   const b=document.createElement("button");b.type="button";b.textContent=q;
+   b.addEventListener("click",()=>askSab(q));$("sabQuick").appendChild(b);
+ });
+}
+function localAnswer(q){
+ const s=q.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"");
+ const has=(...ws)=>ws.some(w=>s.includes(w));
+ const ar=lang==="ar";
+ const asksMeaning=has("يعني","معنى","mean","meaning","what is diversity","ما التنوع","ما هو التنوع");
+ if(has("تنوع","diversity")&&asksMeaning){
+   return ar?"التنوّع يقيس اختلاف أفراد المجتمع عن بعضهم (0 = كلهم نسخ متطابقة، 1 = اختلاف كامل)، محسوب من عيّنة أزواج حقيقية كل جيل. تنوّع منهار مبكراً يعني تقارباً مبكراً وحلاً محلياً غالباً — ارفع الطفرة أو حجم المجتمع."
+     :"Diversity measures how different population members are (0 = identical clones, 1 = fully different), computed from real sampled pairs each generation. Early diversity collapse means premature convergence to a local optimum — raise mutation or population size.";
+ }
+ if(has("أفضل","نتيجة","result","best")&&!state){
+   return ar?"لم يُشغَّل شيء بعد، فلا توجد نتيجة حتى الآن. اختر مسألة واضغط «تشغيل جديد» وسأقرأ نتيجتك الحقيقية من بياناتك."
+     :"Nothing has run yet, so there is no result so far. Pick a problem and press “New run” and I will read your real result from your data.";
+ }
+ if(has("أفضل نتيجة","نتيجتي","حالي","my best","my result","current result","best so far","كم وصل","وين وصل")&&state){
+   const imp=improvementPct(state);
+   return ar?`من بياناتك الحالية فعلاً: الجيل ${state.gen} من ${state.params.gens}، ${t(bestLabelKey())} = ${state.bestEver?fmt(state.bestEver.objective,4):"—"} (وُجد عند الجيل ${state.bestGen})، التنوّع ${fmt(state.current.diversity,3)}، الركود ${state.stag} جيل، التحسّن عن الجيل الأول ${imp===null?"—":fmt(imp,1)+"٪"}، وعدد التقييمات الحقيقية ${state.evals.toLocaleString()}. الحل: ${bestSolutionText()}`
+     :`From your actual current data: generation ${state.gen} of ${state.params.gens}, ${t(bestLabelKey())} = ${state.bestEver?fmt(state.bestEver.objective,4):"—"} (found at generation ${state.bestGen}), diversity ${fmt(state.current.diversity,3)}, stagnation ${state.stag} generations, improvement vs generation 1 ${imp===null?"—":fmt(imp,1)+"%"}, real evaluations ${state.evals.toLocaleString()}. Solution: ${bestSolutionText()}`;
+ }
+ if(has("ما هذا","what is","مشروع","project"))
+   return ar?"هذا مختبر خوارزميات جينية حقيقي: يحل أربع مسائل تحسين (حقيبة ظهر، بائع متجول TSP، دوال رياضية، N ملكة) ببحث تطوري فعلي — اختيار بطولة وتزاوج وطفرة ونخبة — على بيانات تدخلها أنت، مع لوحة تحكم حية ومقارنة خمس بذور. صممه المبرمج مرتضى."
+     :"This is a real genetic algorithm lab: it solves four optimization problems (knapsack, TSP, benchmark functions, N-Queens) with actual evolutionary search — tournament selection, crossover, mutation, elitism — on data you enter, with a live dashboard and five-seed comparison. Built by Programmer Mortada.";
+ if(has("كيف أستخدم","how do i use","استخدام","use it"))
+   return ar?"اختر المسألة، عدّل البيانات لبياناتك الحقيقية، اضبط المجتمع والأجيال والطفرة والبذرة، ثم «تشغيل جديد». راقب لوحة التحكم والرسم، أوقف أو تقدّم جيلاً، قارن خمس بذور، وانسخ أو صدّر الحل."
+     :"Pick a problem, replace the data with yours, set population/generations/mutation/seed, then press “New run”. Watch the dashboard and drawing, pause or step, compare five seeds, then copy or export the solution.";
+ if(has("تنوع","diversity"))
+   return ar?"التنوّع يقيس اختلاف أفراد المجتمع عن بعضهم (0 = كلهم نسخ متطابقة، 1 = اختلاف كامل)، محسوب من عيّنة أزواج حقيقية كل جيل. تنوّع منهار مبكراً يعني تقارباً مبكراً وحلاً محلياً غالباً — ارفع الطفرة أو حجم المجتمع."
+     :"Diversity measures how different population members are (0 = identical clones, 1 = fully different), computed from real sampled pairs each generation. Early diversity collapse means premature convergence to a local optimum — raise mutation or population size.";
+ if(has("طفرة","mutation"))
+   return ar?"الطفرة تغيّر الجينات عشوائياً لاستكشاف حلول جديدة. ابدأ 0.05–0.15. قليلة جداً = تقارب مبكر، كثيرة جداً = بحث عشوائي لا يستقر. جرّب قيمتين وقارن بنفس البذرة لترى الفرق بعدل."
+     :"Mutation randomly changes genes to explore new solutions. Start at 0.05–0.15. Too low = premature convergence; too high = random search that never settles. Try two values with the same seed for a fair comparison.";
+ if(has("تزاوج","crossover"))
+   return ar?"التزاوج يدمج حلين أبوين: موحّد لحقيبة الظهر، ترتيبي OX للمسارات والملكات حتى لا تتكرر المدن، وBLX للدوال الرياضية. معدل 0.8–0.9 نقطة بداية جيدة عادة."
+     :"Crossover merges two parents: uniform for knapsack, order crossover (OX) for tours and queens so cities never repeat, and BLX for benchmark functions. A rate of 0.8–0.9 is a good start.";
+ if(has("بذرة","seed"))
+   return ar?"البذرة تثبّت العشوائية: نفس البيانات والإعدادات والبذرة تعطي نفس النتيجة تماماً، فتستطيع إعادة أي تجربة. مقارنة الخمس بذور بالأسفل تخبرك هل نتيجتك مستقرة أم صدفة."
+     :"The seed fixes randomness: same data, settings and seed give exactly the same result, so any experiment is reproducible. The five-seed comparison below tells you whether your result is stable or luck.";
+ if(has("حقيبة","knapsack"))
+   return ar?"حقيبة الظهر: اختر عناصر بأعلى قيمة دون تجاوز السعة. الحلول المتجاوزة للسعة تُعاقب في اللياقة بنسبة أغلى عنصر، وأفضل حل معروض دائماً ضمن السعة فعلاً."
+     :"Knapsack: pick items for maximum value without exceeding capacity. Overweight solutions are penalised in fitness by the best value-per-weight ratio, and the displayed best is always truly within capacity.";
+ if(has("بائع","tsp","مسار","tour","route"))
+   return ar?"البائع المتجول: أقصر جولة مغلقة تزور كل نقاطك مرة واحدة، بمسافة إقليدية من إحداثياتك. التزاوج الترتيبي OX والطفرة بالتبديل/العكس يحافظان على جولة صالحة دائماً."
+     :"Travelling salesman: the shortest closed tour visiting each of your points once, with Euclidean distance from your coordinates. OX crossover plus swap/inversion mutation always keep the tour valid.";
+ if(has("ملكة","queens","chess","شطرنج"))
+   return ar?"N ملكة: ضع N ملكة دون أن تهدد أيٌّ منها أخرى. التمثيل تبديلة يمنع تعارض الصفوف والأعمدة، واللياقة تعاقب التعارضات القطرية — صفر يعني حلاً كاملاً ويتوقف التشغيل."
+     :"N-Queens: place N queens so none attacks another. The permutation encoding prevents row/column conflicts and fitness penalises diagonal conflicts — zero means a complete solution and the run stops.";
+ if(has("لوحة","dashboard","مؤشر"))
+   return ar?"لوحة التحكم تعرض الجيل، أفضل هدف حقيقي، متوسط اللياقة، التنوّع، التحسّن عن الجيل الأول، الركود، عدد التقييمات، وزمن الحساب — كلها محسوبة من الجيل الحالي لا أرقام زينة."
+     :"The dashboard shows generation, best real objective, mean fitness, diversity, improvement vs generation 1, stagnation, evaluation count and compute time — all computed from the current generation, no decorative numbers.";
+ if(has("تصدير","export","نسخ","copy"))
+   return ar?"بعد أي تشغيل: «نسخ الحل» للحافظة، تصدير JSON فيه الإعدادات والحل وسجل الأجيال، وCSV لسجل الأجيال لتحليله في جداول أو بايثون."
+     :"After any run: copy the solution, export JSON with settings/solution/history, or CSV of the generation history for spreadsheets or Python.";
+ if(has("أمثل","optimal","ضمان","guarantee"))
+   return ar?"بصراحة: لا ضمان للأمثل المطلق — الخوارزمية الجينية بحث تقريبي. زِد الأجيال والمجتمع، راقب التنوّع والركود، وقارن خمس بذور؛ إذا تقاربت البذور لنفس القيمة فثقتك بالحل أعلى بكثير."
+     :"Honestly: no guarantee of the absolute optimum — genetic algorithms are heuristic. Increase generations and population, watch diversity and stagnation, and compare five seeds; if seeds converge to the same value, confidence is far higher.";
+ return null;
+}
+async function askSab(q){
+ if(!q.trim())return;
+ addMsg(q,"me");
+ const local=localAnswer(q);
+ if(local){addMsg(local,"bot");return;}
+ const wait=addMsg("","bot");
+ wait.innerHTML=`<span class="typing"><i></i><i></i><i></i></span> ${esc(t("thinking"))}…`;
+ const ctrl=new AbortController();
+ const timer=setTimeout(()=>ctrl.abort(),25000);
+ try{
+   const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+     method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+     body:JSON.stringify({message:q,project:"ai-genetic-optimization-lab",lang,
+       history:sabHistory.slice(-10)})
+   });
+   const data=await res.json().catch(()=>({}));
+   const reply=data.reply||data.error||t("unavailable");
+   wait.textContent=reply;
+   sabHistory.push({role:"user",content:q},{role:"assistant",content:reply});
+ }catch(e){
+   wait.textContent=t("unavailable");
+ }finally{clearTimeout(timer);}
+ sabMsgs.scrollTop=sabMsgs.scrollHeight;
+}
+$("sabForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v=$("sabInput").value;$("sabInput").value="";askSab(v);
+});
+applyLang();
+</script>
+</body>
+</html>
