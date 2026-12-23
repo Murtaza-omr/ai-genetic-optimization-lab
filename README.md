@@ -1,6 +1,6 @@
 # مختبر الخوارزميات الجينية والتحسين التطوري | AI Genetic Optimization Lab
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
 
 🔗 **المعاينة الحية / Live preview:** https://murtaza-omr.github.io/ai-genetic-optimization-lab/
 📦 **المستودع / Repository:** https://github.com/Murtaza-omr/ai-genetic-optimization-lab
@@ -65,4 +65,4 @@ the algorithm runs locally on your device; Sabouna project/data questions are an
 - Instagram: [@hd34](https://instagram.com/hd34)
 - Phone: [+17633422732](tel:+17633422732) · [+447576061496](tel:+447576061496)
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**

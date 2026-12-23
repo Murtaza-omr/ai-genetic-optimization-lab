@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مختبر الخوارزميات الجينية والتحسين التطوري | AI Genetic Optimization Lab — المبرمج مرتضى</title>
-<meta name="description" content="Real genetic algorithm lab: knapsack, TSP, benchmark functions and N-Queens with live dashboard, seeded runs and seed comparison. By Programmer Mortada.">
+<title>مختبر الخوارزميات الجينية والتحسين التطوري | AI Genetic Optimization Lab — المطور مرتضى</title>
+<meta name="description" content="Real genetic algorithm lab: knapsack, TSP, benchmark functions and N-Queens with live dashboard, seeded runs and seed comparison. By Developer Mortada.">
 <style>
 :root{--bg:#070b18;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.13);--text:#eef2ff;--muted:#a7b0cc;--acc:#7c5cff;--acc2:#00d4ff;--acc3:#ff4d6d;--ok:#2ee6a8;--warn:#ffc24d;--radius:20px}
 *{box-sizing:border-box}
@@ -303,7 +303,7 @@ const fmt=(n,d=2)=>{if(n===null||n===undefined||!isFinite(n))return "—";const 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const I18N={
-ar:{title:"مختبر الخوارزميات الجينية والتحسين التطوري",subtitle:"خوارزمية جينية حقيقية تعمل في متصفحك على بياناتك: حقيبة ظهر، بائع متجول، دوال رياضية، وملكات الشطرنج — ببذرة قابلة للتكرار ولوحة تحكم حية.",credit:"المبرمج مرتضى / Programmer Mortada",
+ar:{title:"مختبر الخوارزميات الجينية والتحسين التطوري",subtitle:"خوارزمية جينية حقيقية تعمل في متصفحك على بياناتك: حقيبة ظهر، بائع متجول، دوال رياضية، وملكات الشطرنج — ببذرة قابلة للتكرار ولوحة تحكم حية.",credit:"المطور مرتضى / Developer Mortada",
 dashTitle:"لوحة التحكم الحية",dashHint:"كل المؤشرات محسوبة فعلياً من الجيل الحالي: أفضل هدف، متوسط اللياقة، تنوّع المجتمع، التحسّن منذ الجيل الأول، الركود، وعدد التقييمات الحقيقية.",
 kGen:"الجيل الحالي",kAvg:"متوسط لياقة المجتمع",kDiv:"تنوّع المجتمع (0–1)",kImprove:"التحسّن عن المجتمع الابتدائي",kStag:"أجيال بلا تحسّن (ركود)",kEval:"تقييمات لياقة حقيقية",kTime:"زمن الحساب",
 probTitle:"اختر المسألة وبياناتك",probHint:"عدّل البيانات بنفسك ثم شغّل التطور. كل مسألة تُحل بخوارزمية جينية حقيقية: اختيار بطولة، تزاوج، طفرة، ونخبة — لا نتائج جاهزة.",
@@ -343,7 +343,7 @@ funcInfo:{rastrigin:"Rastrigin: قمم محلية كثيرة تخدع البحث
 noFeasible:"لا حل ضمن السعة بعد — التطور يعمل لكن لم يظهر فرد ممكن حتى الآن. جرّب سعة أكبر أو أجيالاً أكثر.",emptyBag:"حقيبة فارغة (لا عناصر)",returnLeg:"عودة للبداية",total:"المجموع",vizShown:"المعروض في الرسم",compareNone:"لا حل ممكن في أي بذرة — راجع السعة والبيانات.",comparePartial:"بذور بلا حل ممكن لا تدخل المتوسط؛ عدد القيم المحسوبة",copyFail:"فشل النسخ التلقائي — انسخ يدوياً:",sabHello:"أهلاً! أنا صابونة AI 🔴 أشرح لك هذا المختبر وأجيب عن نتيجتك الحالية من بياناتك الفعلية. جرّب الأسئلة السريعة أو اكتب سؤالك.",
 quick:["ما هذا المشروع؟","كيف أستخدمه؟","ما أفضل نتيجة حتى الآن؟","ماذا يعني التنوّع؟","كيف أختار الطفرة؟"],
 thinking:"صابونة تفكر",unavailable:"عذراً، خدمة الإجابات العامة غير متاحة حالياً. أسئلة المشروع وبياناتك أجيب عنها محلياً دائماً — جرّب سؤالاً عن المشروع أو نتيجتك."},
-en:{title:"AI Genetic Optimization Lab",subtitle:"A real genetic algorithm running in your browser on your data: knapsack, travelling salesman, benchmark functions and N-Queens — seeded, reproducible, with a live dashboard.",credit:"Programmer Mortada / المبرمج مرتضى",
+en:{title:"AI Genetic Optimization Lab",subtitle:"A real genetic algorithm running in your browser on your data: knapsack, travelling salesman, benchmark functions and N-Queens — seeded, reproducible, with a live dashboard.",credit:"Developer Mortada / المطور مرتضى",
 dashTitle:"Live dashboard",dashHint:"Every indicator is computed from the actual current generation: best objective, mean fitness, population diversity, improvement since generation one, stagnation, and real evaluation count.",
 kGen:"Current generation",kAvg:"Mean population fitness",kDiv:"Population diversity (0–1)",kImprove:"Improvement vs initial population",kStag:"Generations without improvement",kEval:"Real fitness evaluations",kTime:"Compute time",
 probTitle:"Pick a problem and your data",probHint:"Edit the data yourself, then run evolution. Each problem uses a real genetic algorithm: tournament selection, crossover, mutation and elitism — no canned results.",
@@ -973,7 +973,7 @@ $("exportJsonBtn").addEventListener("click",()=>{
    bestGeneration:state.bestGen,generationsRun:state.gen,evaluations:state.evals,
    done:state.done,exportedAt:new Date().toISOString(),
    solutionText:bestSolutionText(),history:state.history,
-   credit:"المبرمج مرتضى / Programmer Mortada"};
+   credit:"المطور مرتضى / Developer Mortada"};
  download(`genetic-${prob.type}-seed${state.params.seed}.json`,JSON.stringify(payload,null,2),"application/json");
  showError("");logEvent(t("logExport")+" JSON");
 });
@@ -1059,8 +1059,8 @@ function localAnswer(q){
      :`From your actual current data: generation ${state.gen} of ${state.params.gens}, ${t(bestLabelKey())} = ${state.bestEver?fmt(state.bestEver.objective,4):"—"} (found at generation ${state.bestGen}), diversity ${fmt(state.current.diversity,3)}, stagnation ${state.stag} generations, improvement vs generation 1 ${imp===null?"—":fmt(imp,1)+"%"}, real evaluations ${state.evals.toLocaleString()}. Solution: ${bestSolutionText()}`;
  }
  if(has("ما هذا","what is","مشروع","project"))
-   return ar?"هذا مختبر خوارزميات جينية حقيقي: يحل أربع مسائل تحسين (حقيبة ظهر، بائع متجول TSP، دوال رياضية، N ملكة) ببحث تطوري فعلي — اختيار بطولة وتزاوج وطفرة ونخبة — على بيانات تدخلها أنت، مع لوحة تحكم حية ومقارنة خمس بذور. صممه المبرمج مرتضى."
-     :"This is a real genetic algorithm lab: it solves four optimization problems (knapsack, TSP, benchmark functions, N-Queens) with actual evolutionary search — tournament selection, crossover, mutation, elitism — on data you enter, with a live dashboard and five-seed comparison. Built by Programmer Mortada.";
+   return ar?"هذا مختبر خوارزميات جينية حقيقي: يحل أربع مسائل تحسين (حقيبة ظهر، بائع متجول TSP، دوال رياضية، N ملكة) ببحث تطوري فعلي — اختيار بطولة وتزاوج وطفرة ونخبة — على بيانات تدخلها أنت، مع لوحة تحكم حية ومقارنة خمس بذور. صممه المطور مرتضى."
+     :"This is a real genetic algorithm lab: it solves four optimization problems (knapsack, TSP, benchmark functions, N-Queens) with actual evolutionary search — tournament selection, crossover, mutation, elitism — on data you enter, with a live dashboard and five-seed comparison. Built by Developer Mortada.";
  if(has("كيف أستخدم","how do i use","استخدام","use it"))
    return ar?"اختر المسألة، عدّل البيانات لبياناتك الحقيقية، اضبط المجتمع والأجيال والطفرة والبذرة، ثم «تشغيل جديد». راقب لوحة التحكم والرسم، أوقف أو تقدّم جيلاً، قارن خمس بذور، وانسخ أو صدّر الحل."
      :"Pick a problem, replace the data with yours, set population/generations/mutation/seed, then press “New run”. Watch the dashboard and drawing, pause or step, compare five seeds, then copy or export the solution.";
